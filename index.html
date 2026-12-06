@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewurẹ Isoko — Learn Isoko Language & Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Bright White-to-Cool-Slate Gradient Canvas */
+        body {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 45%, #e2e8f0 100%);
+            background-attachment: fixed;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .elevated-card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 4px 10px -6px rgba(15, 23, 42, 0.03);
+        }
+
+        .vibrant-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #0284c7 50%, #4f46e5 100%);
+        }
+
+        .vibrant-text-gradient {
+            background: linear-gradient(135deg, #059669 0%, #2563eb 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .warm-text-gradient {
+            background: linear-gradient(135deg, #ea580c 0%, #db2777 55%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Flashcard Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Audio Soundwave Equalizer */
+        @keyframes soundBar {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+        .playing .bar-1 { animation: soundBar 0.5s infinite ease-in-out 0.0s; }
+        .playing .bar-2 { animation: soundBar 0.5s infinite ease-in-out 0.15s; }
+        .playing .bar-3 { animation: soundBar 0.5s infinite ease-in-out 0.3s; }
+        .playing .bar-4 { animation: soundBar 0.5s infinite ease-in-out 0.1s; }
+
+        /* Active Nav Link Highlight */
+        .nav-link-active {
+            background-color: #eef2ff !important;
+            color: #4338ca !important;
+            border-color: #c7d2fe !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+    <!-- ==================== STICKY HEADER & MOBILE MENU ==================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+
+            <!-- Left: Brand Logo Badge + Title + Subtitle -->
+            <a href="#home" onclick="closeMobileMenu()" class="flex items-center gap-2.5 min-w-0 shrink">
+                <div class="w-9 h-9 rounded-xl vibrant-gradient flex items-center justify-center text-white font-display font-extrabold text-sm sm:text-base shadow-sm shrink-0">
+                    EI
+                </div>
+                <div class="min-w-0">
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight vibrant-text-gradient block leading-none truncate">Ewurẹ Isoko</span>
+                    <span class="text-[11px] text-emerald-600 font-semibold block mt-0.5 truncate">Learn Isoko</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav aria-label="Desktop Navigation" class="hidden lg:flex items-center gap-1">
+                <a href="#home" data-nav="home" class="desktop-nav-link nav-link-active px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-all">
+                    Home
+                </a>
+                <a href="#lessons" data-nav="lessons" class="desktop-nav-link px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-all">
+                    Lessons
+                </a>
+                <a href="#flashcards" data-nav="flashcards" class="desktop-nav-link px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-all">
+                    Flashcards
+                </a>
+                <a href="#quiz" data-nav="quiz" class="desktop-nav-link px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-all">
+                    Quick Quiz
+                </a>
+                <a href="#dictionary" data-nav="dictionary" onclick="expandDictionary()" class="desktop-nav-link px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-all">
+                    Dictionary
+                </a>
+            </nav>
+
+            <!-- Right Controls: Compact Stats + Desktop Actions + Mobile Menu Button -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Streak & XP Pills -->
+                <div class="flex items-center gap-1 bg-orange-50 border border-orange-200/80 px-2 py-1 rounded-full" title="Daily Streak">
+                    <span class="text-xs leading-none" aria-hidden="true">🔥</span>
+                    <span id="header-streak" class="text-[11px] sm:text-xs font-extrabold text-orange-700">1</span>
+                </div>
+                <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200/80 px-2 py-1 rounded-full" title="Experience Points">
+                    <span class="text-xs leading-none" aria-hidden="true">✨</span>
+                    <span id="header-xp" class="text-[11px] sm:text-xs font-extrabold text-indigo-700">0 XP</span>
+                </div>
+
+                <!-- Desktop Studio PIN Pill & Support CTA -->
+                <div class="hidden lg:flex items-center gap-2">
+                    <button id="desktop-studio-btn" type="button" onclick="handleStudioClick()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-bold transition-all">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span id="desktop-studio-label">Studio</span>
+                    </button>
+
+                    <a href="https://x.com/theisokos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-all">
+                        <span class="text-rose-400" aria-hidden="true">♥</span>
+                        <span>Support (@theisokos)</span>
+                    </a>
+                </div>
+
+                <!-- Mobile/Tablet Menu Button -->
+                <div class="flex lg:hidden items-center">
+                    <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu-panel" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-display font-bold text-xs shadow-sm transition-all">
+                        <svg id="mobile-icon-hamburger" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                        <svg id="mobile-icon-close" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        <span id="mobile-menu-btn-text">Menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile/Tablet Dropdown Panel -->
+        <div id="mobile-menu-panel" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-2xl">
+            <div class="max-w-5xl mx-auto px-4 py-4 space-y-2">
+                <p class="px-2 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Navigate Ewurẹ Isoko</p>
+
+                <a href="#home" data-nav="home" onclick="closeMobileMenu()" class="mobile-nav-link nav-link-active w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 text-sm font-bold text-slate-800 transition-all">
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold">🏠</span>
+                        <span>Home & Phrase of the Day</span>
+                    </span>
+                    <span class="text-slate-400 text-xs">→</span>
+                </a>
+
+                <a href="#lessons" data-nav="lessons" onclick="closeMobileMenu()" class="mobile-nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 text-sm font-bold text-slate-800 transition-all">
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold">📚</span>
+                        <span>Lessons (5 Modules)</span>
+                    </span>
+                    <span class="text-slate-400 text-xs">→</span>
+                </a>
+
+                <a href="#flashcards" data-nav="flashcards" onclick="closeMobileMenu()" class="mobile-nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 text-sm font-bold text-slate-800 transition-all">
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-extrabold">🗂️</span>
+                        <span>Flashcards</span>
+                    </span>
+                    <span class="text-slate-400 text-xs">→</span>
+                </a>
+
+                <a href="#quiz" data-nav="quiz" onclick="closeMobileMenu()" class="mobile-nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 text-sm font-bold text-slate-800 transition-all">
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-extrabold">🏆</span>
+                        <span>Quick Quiz</span>
+                    </span>
+                    <span class="text-slate-400 text-xs">→</span>
+                </a>
+
+                <a href="#dictionary" data-nav="dictionary" onclick="expandDictionary(); closeMobileMenu();" class="mobile-nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 text-sm font-bold text-slate-800 transition-all">
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-extrabold">📖</span>
+                        <span>Dictionary (All Categories)</span>
+                    </span>
+                    <span class="text-slate-400 text-xs">→</span>
+                </a>
+
+                <!-- Studio & Support Actions inside Mobile Dropdown -->
+                <div class="pt-2 mt-2 border-t border-slate-200/80 space-y-2">
+                    <button type="button" onclick="closeMobileMenu(); handleStudioClick();" class="w-full py-3 px-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-display font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                        <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                        <span id="mobile-studio-label">Creator Audio Studio (PIN Lock)</span>
+                    </button>
+
+                    <a href="https://x.com/theisokos" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all">
+                        <span class="text-rose-400 text-sm" aria-hidden="true">♥</span>
+                        <span>Support • Developed by @theisokos</span>
+                        <span class="text-slate-400 text-xs">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CREATOR AUDIO STUDIO BANNER (VISIBLE ONLY WHEN UNLOCKED) ==================== -->
+    <div id="creator-studio-banner" class="hidden bg-slate-900 text-white border-b border-indigo-500/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse mt-1 sm:mt-0 shrink-0"></span>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-display font-extrabold text-xs sm:text-sm text-emerald-300">Creator Audio Studio Active</span>
+                        <span id="studio-clip-count" class="text-[11px] bg-white/10 text-slate-200 px-2.5 py-0.5 rounded-full font-semibold">0 custom clips attached</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 mt-0.5">Record via mic or upload .mp3/.wav/.m4a files on any flashcard or dictionary item.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                <button type="button" onclick="openChangePinModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    <span>🔑 Change PIN</span>
+                </button>
+                <button type="button" onclick="exportAudioManifest()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    <span>⬇ Export Manifest</span>
+                </button>
+                <button type="button" onclick="lockCreatorStudio()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    <span>🔒 Lock Studio</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN WEBSITE CONTENT ==================== -->
+    <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-10 pb-16 space-y-12 flex-1">
+
+        <!-- SECTION 1: HERO & PHRASE OF THE DAY -->
+        <section id="home" class="scroll-mt-24">
+            <div class="elevated-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-gradient-to-br from-emerald-200/40 via-sky-200/40 to-indigo-200/40 blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200/80">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Ewurẹ Isoko • Language & Heritage
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                            <span class="vibrant-text-gradient">Mẹ dede wai</span>
+                            <span class="block text-slate-800 text-xl sm:text-2xl font-bold mt-1">Welcome Back to Ewurẹ Isoko</span>
+                        </h1>
+
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Master respectful Isoko greetings, numbers, family titles, meaningful Isoko names, and everyday expressions through clear phonetics, interactive flashcards, and quick quizzes.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#lessons" class="px-5 py-3.5 rounded-2xl vibrant-gradient text-white font-display font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-transform">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                                Start Learning
+                            </a>
+                            <a href="https://x.com/theisokos" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-display font-bold text-sm inline-flex items-center gap-2 shadow-xs transition-all">
+                                <span class="text-rose-500" aria-hidden="true">♥</span>
+                                Support • Developed by @theisokos
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Mastery Progress + Phrase of the Day -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-slate-50/95 p-4 rounded-2xl border border-slate-200/90">
+                            <div class="flex justify-between items-center text-xs mb-2">
+                                <span class="text-slate-700 font-bold">Your Learning Progress</span>
+                                <span id="mastery-counter-text" class="text-indigo-600 font-extrabold">0 / 47 Mastered</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="mastery-progress-bar" class="h-full vibrant-gradient rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Phrase of the Day Card -->
+                        <div class="bg-gradient-to-br from-emerald-50/80 via-white to-indigo-50/70 rounded-2xl p-4 sm:p-5 border border-emerald-200/80 shadow-xs">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                                    <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i> Phrase of the Day
+                                </span>
+                                <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">Native Verified</span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <h2 id="wotd-isoko" class="font-display text-2xl font-extrabold warm-text-gradient">Digwọ</h2>
+                                    <p id="wotd-phonetic" class="text-indigo-600 text-xs font-bold mt-0.5">/dee-gwoh/</p>
+                                    <p id="wotd-english" class="text-slate-900 font-bold text-sm mt-1.5">On my knees</p>
+                                    <p id="wotd-note" class="text-slate-600 text-xs mt-1 leading-relaxed">Respectful greeting to an elder, older siblings, parents, leaders.</p>
+                                </div>
+
+                                <button id="wotd-audio-btn" type="button" onclick="speakWord(currentWotd.isoko, currentWotd.phonetic, 'wotd-audio-btn', currentWotd.id)" aria-label="Listen to Phrase of the Day" class="shrink-0 w-12 h-12 rounded-2xl vibrant-gradient text-white flex items-center justify-center shadow-md shadow-sky-500/20 active:scale-95 transition-transform">
+                                    <i data-lucide="volume-2" class="w-5 h-5 icon-speaker"></i>
+                                    <div class="soundwave hidden items-end gap-0.5 h-4">
+                                        <span class="w-1 bg-white rounded-full bar-1"></span>
+                                        <span class="w-1 bg-white rounded-full bar-2"></span>
+                                        <span class="w-1 bg-white rounded-full bar-3"></span>
+                                        <span class="w-1 bg-white rounded-full bar-4"></span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 5 LESSON MODULES -->
+        <section id="lessons" class="scroll-mt-24 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Structured Curriculum</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold vibrant-text-gradient">Lesson Modules</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">Tap any module card to jump into its flashcards</p>
+            </div>
+
+            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE 3D FLASHCARD STUDIO -->
+        <section id="flashcards" class="scroll-mt-24 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Active Recall</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold vibrant-text-gradient">Flashcards</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Tap card to flip • Listen to pronunciation & track mastery</p>
+                </div>
+
+                <select id="practice-category-select" onchange="changePracticeCategory(this.value)" class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-2xl px-4 py-3 shadow-xs focus:outline-none focus:border-indigo-500">
+                    <option value="all">All Categories (47)</option>
+                    <option value="greetings">1. Everyday Greetings & Etiquette (7)</option>
+                    <option value="numbers">2. Numbers (1–10)</option>
+                    <option value="family">3. Family & People (7)</option>
+                    <option value="phrases">4. Common & Market Phrases (8)</option>
+                    <option value="names">5. Isoko Names (15)</option>
+                </select>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-4">
+                <div class="flex items-center justify-between text-xs px-1">
+                    <span id="flashcard-counter" class="text-slate-600 font-bold">Card 1 of 47</span>
+                    <span id="flashcard-status-badge" class="text-indigo-600 font-bold">Learning</span>
+                </div>
+
+                <!-- 3D Flip Card -->
+                <div class="perspective-1000 w-full h-80 sm:h-88 cursor-pointer select-none" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+
+                        <!-- FRONT OF CARD (ISOKO) -->
+                        <div class="absolute inset-0 backface-hidden elevated-card rounded-3xl p-6 flex flex-col justify-between border-2 border-indigo-100">
+                            <div class="flex items-center justify-between">
+                                <span id="fc-category-tag" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Everyday Greetings & Etiquette
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                                    <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i> Verified
+                                </span>
+                            </div>
+
+                            <div class="text-center my-auto px-2">
+                                <h3 id="fc-isoko" class="font-display text-3xl sm:text-4xl font-extrabold vibrant-text-gradient tracking-tight">Digwọ</h3>
+                                <p id="fc-phonetic" class="text-indigo-600 text-base sm:text-lg font-semibold mt-2">/dee-gwoh/</p>
+
+                                <button id="fc-audio-btn" type="button" onclick="event.stopPropagation(); speakCurrentFlashcard();" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold transition-all active:scale-95">
+                                    <i data-lucide="volume-2" class="w-4 h-4 text-indigo-600 icon-speaker"></i>
+                                    <div class="soundwave hidden items-end gap-0.5 h-4">
+                                        <span class="w-0.5 bg-indigo-600 rounded-full bar-1"></span>
+                                        <span class="w-0.5 bg-indigo-600 rounded-full bar-2"></span>
+                                        <span class="w-0.5 bg-indigo-600 rounded-full bar-3"></span>
+                                    </div>
+                                    <span id="fc-audio-label">Listen Pronunciation</span>
+                                </button>
+
+                                <!-- Creator-Only Inline Audio Controls (Hidden when locked) -->
+                                <div id="fc-creator-controls" onclick="event.stopPropagation();" class="hidden mt-3 flex items-center justify-center gap-2 flex-wrap">
+                                    <button id="fc-mic-btn" type="button" onclick="toggleMicRecording(currentFlashcard.id, 'fc-mic-btn')" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold inline-flex items-center gap-1.5 transition-all">
+                                        <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                                        <span>Record Mic</span>
+                                    </button>
+                                    <label class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all">
+                                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                        <span>Upload Audio</span>
+                                        <input type="file" accept="audio/*" class="hidden" onchange="handleAudioFileUpload(event, currentFlashcard.id)">
+                                    </label>
+                                    <button id="fc-remove-audio-btn" type="button" onclick="removeCustomAudio(currentFlashcard.id)" class="hidden px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1">
+                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                        <span>Clear</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-1.5">
+                                <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                Tap card to see English meaning
+                            </div>
+                        </div>
+
+                        <!-- BACK OF CARD (ENGLISH & CONTEXT) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 elevated-card rounded-3xl p-6 flex flex-col justify-between border-2 border-emerald-200 bg-gradient-to-br from-white via-emerald-50/40 to-indigo-50/40">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                    English Meaning
+                                </span>
+                                <button type="button" onclick="event.stopPropagation(); openSuggestModal(currentFlashcard.isoko);" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-indigo-700 bg-white border border-slate-200 px-2.5 py-1 rounded-full transition-colors">
+                                    <i data-lucide="message-square-plus" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                    Dialect Note
+                                </button>
+                            </div>
+
+                            <div class="text-center my-auto px-2 space-y-2.5">
+                                <h3 id="fc-english" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">On my knees</h3>
+                                <p id="fc-context" class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+                                    Respectful greeting to an elder, older siblings, parents, leaders.
+                                </p>
+                            </div>
+
+                            <div class="text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                Tap to flip back
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard Controls -->
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                    <button type="button" onclick="prevCard()" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-transform">
+                        <i data-lucide="chevron-left" class="w-5 h-5 text-slate-600"></i>
+                        Prev
+                    </button>
+
+                    <button id="toggle-mastered-btn" type="button" onclick="toggleMasteredCurrent()" class="py-3.5 px-3 rounded-2xl bg-white border border-emerald-300 text-emerald-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span id="mastered-btn-label">Mark Mastered</span>
+                    </button>
+
+                    <button type="button" onclick="nextCard()" class="py-3.5 px-4 rounded-2xl vibrant-gradient text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-md shadow-indigo-500/20 active:scale-95 transition-transform">
+                        Next
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: QUICK QUIZ -->
+        <section id="quiz" class="scroll-mt-24 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Knowledge Check</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold warm-text-gradient">Quick Quiz</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Test your Isoko vocabulary and earn +15 XP per right answer</p>
+                </div>
+
+                <select id="quiz-category-select" onchange="startQuiz(this.value)" class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-2xl px-4 py-3 shadow-xs focus:outline-none focus:border-indigo-500">
+                    <option value="all">Mixed Challenge</option>
+                    <option value="greetings">Greetings & Etiquette</option>
+                    <option value="numbers">Numbers (1–10)</option>
+                    <option value="family">Family & People</option>
+                    <option value="phrases">Common & Market Phrases</option>
+                    <option value="names">Isoko Names</option>
+                </select>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <div id="quiz-active-box" class="elevated-card rounded-3xl p-5 sm:p-7 space-y-5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span id="quiz-progress-text" class="font-extrabold text-indigo-600">Question 1 of 5</span>
+                        <span id="quiz-score-text" class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full font-bold">Score: 0</span>
+                    </div>
+
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full vibrant-gradient transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <div class="py-2">
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-bold">What does this Isoko word, phrase, or name mean?</p>
+                        <div class="flex items-center justify-between gap-3 mt-2">
+                            <div>
+                                <h3 id="quiz-question-word" class="font-display text-2xl sm:text-3xl font-extrabold vibrant-text-gradient">Vrẹdo</h3>
+                                <p id="quiz-question-phonetic" class="text-indigo-600 text-sm font-semibold mt-0.5">/vreh-doh/</p>
+                            </div>
+                            <button id="quiz-audio-btn" type="button" onclick="speakWord(quizQuestions[quizIndex].isoko, quizQuestions[quizIndex].phonetic, 'quiz-audio-btn', quizQuestions[quizIndex].id)" aria-label="Listen to question word" class="w-12 h-12 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-600 flex items-center justify-center active:scale-95 transition-colors">
+                                <i data-lucide="volume-2" class="w-5 h-5 icon-speaker"></i>
+                                <div class="soundwave hidden items-end gap-0.5 h-4">
+                                    <span class="w-0.5 bg-indigo-600 rounded-full bar-1"></span>
+                                    <span class="w-0.5 bg-indigo-600 rounded-full bar-2"></span>
+                                    <span class="w-0.5 bg-indigo-600 rounded-full bar-3"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-options-list" class="space-y-2.5"></div>
+
+                    <div id="quiz-feedback-area" class="hidden pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <p id="quiz-feedback-msg" class="text-xs sm:text-sm font-bold"></p>
+                        <button type="button" onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl vibrant-gradient text-white font-bold text-xs sm:text-sm shrink-0 shadow-sm">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Box -->
+                <div id="quiz-result-box" class="hidden elevated-card rounded-3xl p-7 text-center space-y-5 border-2 border-indigo-100">
+                    <div class="w-16 h-16 rounded-2xl vibrant-gradient mx-auto flex items-center justify-center text-white shadow-lg shadow-indigo-500/25">
+                        <i data-lucide="award" class="w-9 h-9"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Wẹkobiruo! Well Done!</span>
+                        <h3 id="quiz-final-title" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">You scored 5 / 5!</h3>
+                        <p id="quiz-final-sub" class="text-slate-600 text-sm mt-1">You earned +75 XP toward your Isoko fluency.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 justify-center pt-2">
+                        <button type="button" onclick="startQuiz(document.getElementById('quiz-category-select').value)" class="px-6 py-3.5 rounded-2xl vibrant-gradient text-white font-bold text-sm shadow-md">
+                            Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: COLLAPSIBLE CULTURAL DICTIONARY -->
+        <section id="dictionary" class="scroll-mt-24 space-y-5">
+            <div class="px-1">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Reference & Etiquette</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold vibrant-text-gradient">Cultural Dictionary</h2>
+                <p class="text-xs sm:text-sm text-slate-600">Search words & names or open the full dictionary across all categories</p>
+            </div>
+
+            <div class="elevated-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search Bar -->
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="dictionary-search" oninput="handleDictionarySearch()" placeholder="Search Isoko or English (e.g., Digwọ, Oniọvo, Igho, Efemẹna)..." class="w-full bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-indigo-500 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none transition-colors">
+                    </div>
+
+                    <!-- Open Full Dictionary Toggle Button -->
+                    <button id="toggle-dictionary-btn" type="button" onclick="toggleDictionary()" aria-expanded="false" class="shrink-0 px-5 py-3.5 rounded-2xl vibrant-gradient text-white font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span id="toggle-dictionary-label">Open Full Dictionary (All Categories)</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold">47</span>
+                        <i id="toggle-dictionary-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Cultural Etiquette Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-4">
+                        <h3 class="font-display font-extrabold text-sm text-slate-900">
+                            🙏 Respectful Greetings: <span class="text-emerald-700">"Digwọ" & "Mẹrigwẹ"</span>
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            <strong class="text-slate-900">Digwọ</strong> (<em>"On my knees"</em>) and <strong class="text-slate-900">Mẹrigwẹ</strong> (<em>"I am on my knees"</em>) are respectful greetings to elders, older siblings, parents, and leaders. The elder replies <strong class="text-emerald-700">"Vrẹdo"</strong> (<em>"Stand up from your knees"</em>).
+                        </p>
+                    </div>
+                    <div class="bg-purple-50/60 border border-purple-200/80 rounded-2xl p-4">
+                        <h3 class="font-display font-extrabold text-sm text-slate-900">
+                            ✨ Meaningful Isoko Names: <span class="text-purple-700">"Efemẹna" & "Oghale"</span>
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Isoko names carry deep gratitude and prophecy—such as <strong class="text-slate-900">Efemẹna</strong> (<em>"This is my wealth"</em>), <strong class="text-slate-900">Oghale</strong> (<em>"Blessing"</em>), <strong class="text-slate-900">Aruoriwo</strong> (<em>"Grace"</em>), and <strong class="text-slate-900">Udhedhẹ</strong> (<em>"Peace"</em>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Full Dictionary Drawer (Hidden by default) -->
+            <div id="dictionary-collapsible-panel" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setDictFilter('all')" data-dict-cat="all" class="dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition-all">
+                            All Categories (47)
+                        </button>
+                        <button type="button" onclick="setDictFilter('greetings')" data-dict-cat="greetings" class="dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 transition-all">
+                            Greetings (7)
+                        </button>
+                        <button type="button" onclick="setDictFilter('numbers')" data-dict-cat="numbers" class="dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 transition-all">
+                            Numbers (1–10)
+                        </button>
+                        <button type="button" onclick="setDictFilter('family')" data-dict-cat="family" class="dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-orange-300 transition-all">
+                            Family & People (7)
+                        </button>
+                        <button type="button" onclick="setDictFilter('phrases')" data-dict-cat="phrases" class="dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-sky-300 transition-all">
+                            Common & Market (8)
+                        </button>
+                        <button type="button" onclick="setDictFilter('names')" data-dict-cat="names" class="dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-purple-300 transition-all">
+                            Isoko Names (15)
+                        </button>
+                    </div>
+
+                    <span id="dict-count" class="text-xs font-extrabold text-indigo-600">47 entries</span>
+                </div>
+
+                <div id="dictionary-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div class="text-center pt-2">
+                    <button type="button" onclick="collapseDictionary()" class="px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+                        <i data-lucide="chevron-up" class="w-4 h-4 text-slate-500"></i>
+                        Collapse Dictionary
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white/95 border-t border-slate-200/90 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                    <span class="font-display font-extrabold text-base vibrant-text-gradient">Ewurẹ Isoko</span>
+                    <span class="text-slate-300">•</span>
+                    <span class="text-xs font-semibold text-slate-600">Preserving Isoko Language & Heritage</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Wẹkobiruo / Do — Thank you for learning with us.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a href="https://x.com/theisokos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-md transition-all active:scale-95">
+                    <span class="text-rose-400" aria-hidden="true">♥</span>
+                    <span>Support • Developed by @theisokos</span>
+                    <span class="text-slate-400">↗</span>
+                </a>
+                <button type="button" onclick="handleStudioClick()" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold shadow-xs transition-all">
+                    <span>🔒 Creator Studio</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & TOAST ==================== -->
+    <!-- PIN Unlock Modal -->
+    <div id="pin-unlock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-extrabold text-base text-slate-900">Creator Audio Studio</h3>
+                    <p class="text-[11px] text-slate-500 font-medium">Admin PIN Required</p>
+                </div>
+                <button type="button" onclick="closePinModal()" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 font-bold text-xs">✕</button>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Enter your Creator PIN to unlock microphone recording and audio file uploads. Regular learners only see the clean read-only site.
+            </p>
+
+            <div class="bg-amber-50 border border-amber-200/80 rounded-2xl px-3.5 py-2.5 text-[11px] text-amber-800 font-semibold">
+                Default demo PIN: <strong class="font-extrabold tracking-wider">2026</strong> (customizable once unlocked)
+            </div>
+
+            <div>
+                <label for="creator-pin-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Enter PIN</label>
+                <input id="creator-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') verifyCreatorPin()" class="w-full text-center tracking-[0.4em] font-display font-extrabold text-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-indigo-500 rounded-2xl py-3 px-4 text-slate-900 focus:outline-none">
+                <p id="pin-error-msg" class="hidden text-xs font-bold text-rose-600 mt-1.5 text-center">Incorrect PIN. Please try again.</p>
+            </div>
+
+            <div class="flex justify-end gap-2.5 pt-1">
+                <button type="button" onclick="closePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+                <button type="button" onclick="verifyCreatorPin()" class="px-5 py-2.5 rounded-xl vibrant-gradient text-white text-xs font-bold shadow-sm">Unlock Studio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change PIN Modal -->
+    <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base text-slate-900">Change Creator PIN</h3>
+                <button type="button" onclick="closeChangePinModal()" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 font-bold text-xs">✕</button>
+            </div>
+            <p class="text-xs text-slate-600">Set a custom 4–8 digit PIN saved in your browser for unlocking Creator Audio Studio.</p>
+            <input id="new-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN (4-8 digits)" class="w-full text-center tracking-[0.3em] font-display font-extrabold text-lg bg-slate-50 border border-slate-300 focus:bg-white focus:border-indigo-500 rounded-2xl py-3 px-4 text-slate-900 focus:outline-none">
+            <div class="flex justify-end gap-2.5">
+                <button type="button" onclick="closeChangePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+                <button type="button" onclick="saveNewCreatorPin()" class="px-5 py-2.5 rounded-xl vibrant-gradient text-white text-xs font-bold">Save PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialect Note Modal -->
+    <div id="suggest-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-lg text-slate-900">Community Dialect Note</h3>
+                <button type="button" onclick="closeSuggestModal()" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 font-bold text-xs">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Add a regional dialect variation or pronunciation note for <strong id="modal-word-target" class="text-indigo-600">Digwọ</strong>:
+            </p>
+            <textarea id="suggest-input" rows="3" placeholder="e.g., In our clan dialect we also say..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm text-slate-900 focus:outline-none focus:border-indigo-500"></textarea>
+            <div class="flex justify-end gap-2.5">
+                <button type="button" onclick="closeSuggestModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+                <button type="button" onclick="submitSuggestion()" class="px-5 py-2.5 rounded-xl vibrant-gradient text-white text-xs font-bold shadow-xs">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-semibold">
+            <span class="text-emerald-400">✓</span>
+            <span id="toast-message">Saved!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. AUTHENTIC ISOKO VOCABULARY DATA ====================
+        const ISOKO_DATA = [
+            // Module 1: Everyday Greetings & Etiquette (7)
+            {
+                id: 'g1',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Digwọ',
+                phonetic: '/dee-gwoh/',
+                english: 'On my knees',
+                context: 'Respectful greeting to an elder, older siblings, parents, leaders.'
+            },
+            {
+                id: 'g2',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Mẹrigwẹ',
+                phonetic: '/meh-ree-gweh/',
+                english: 'I am on my knees (Appropriate Isoko greeting)',
+                context: 'Respectful greeting to an elder, parents, leaders.'
+            },
+            {
+                id: 'g3',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Vrẹdo',
+                phonetic: '/vreh-doh/',
+                english: 'Stand up from your knees',
+                context: 'Response to greeting Digwọ / Mẹrigwẹ.'
+            },
+            {
+                id: 'g4',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Ẹvẹ whẹ rọ',
+                phonetic: '/eh-veh wheh raw/',
+                english: 'How are you?',
+                context: 'Mostly shortened to "Ẹvẹ" in everyday conversation.'
+            },
+            {
+                id: 'g5',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Mẹ riẹ',
+                phonetic: '/meh ryeh/',
+                english: "I'm fine",
+                context: 'Standard response when asked "Ẹvẹ whẹ rọ?" (How are you?).'
+            },
+            {
+                id: 'g6',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Uwoma',
+                phonetic: '/oo-woh-mah/',
+                english: 'It is good / well',
+                context: 'Positive expression meaning it is good or well.'
+            },
+            {
+                id: 'g7',
+                category: 'greetings',
+                categoryLabel: 'Everyday Greetings & Etiquette',
+                isoko: 'Wẹkobiruo / Do',
+                phonetic: '/weh-koh-bee-rwoh / doh/',
+                english: 'Well done / Thank you / Goodbye',
+                context: 'Warm expression for well done, thank you, or goodbye.'
+            },
+
+            // Module 2: Numbers (1–10) (10)
+            { id: 'n1', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ọvo', phonetic: '/aw-voh/', english: 'One (1)', context: 'Number 1 in Isoko.' },
+            { id: 'n2', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ivẹ', phonetic: '/ee-veh/', english: 'Two (2)', context: 'Number 2 in Isoko.' },
+            { id: 'n3', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Esa', phonetic: '/eh-sah/', english: 'Three (3)', context: 'Number 3 in Isoko.' },
+            { id: 'n4', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ene', phonetic: '/eh-neh/', english: 'Four (4)', context: 'Number 4 in Isoko.' },
+            { id: 'n5', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Iso', phonetic: '/ee-soh/', english: 'Five (5)', context: 'Number 5 in Isoko.' },
+            { id: 'n6', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ezeza', phonetic: '/eh-zeh-zah/', english: 'Six (6)', context: 'Number 6 in Isoko.' },
+            { id: 'n7', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ire', phonetic: '/ee-reh/', english: 'Seven (7)', context: 'Number 7 in Isoko.' },
+            { id: 'n8', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ereree', phonetic: '/eh-reh-reh/', english: 'Eight (8)', context: 'Number 8 in Isoko.' },
+            { id: 'n9', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Izii', phonetic: '/ee-zee/', english: 'Nine (9)', context: 'Number 9 in Isoko.' },
+            { id: 'n10', category: 'numbers', categoryLabel: 'Numbers (1–10)', isoko: 'Ikpe', phonetic: '/ee-kpeh/', english: 'Ten (10)', context: 'Number 10 in Isoko.' },
+
+            // Module 3: Family & People (7)
+            { id: 'f1', category: 'family', categoryLabel: 'Family & People', isoko: 'Ọsẹ', phonetic: '/aw-seh/', english: 'Father', context: 'Father or paternal elder.' },
+            { id: 'f2', category: 'family', categoryLabel: 'Family & People', isoko: 'Oni', phonetic: '/oh-nee/', english: 'Mother', context: 'Mother or maternal elder.' },
+            { id: 'f3', category: 'family', categoryLabel: 'Family & People', isoko: 'Ọmọ', phonetic: '/aw-maw/', english: 'Child', context: 'A child, son, or daughter.' },
+            { id: 'f4', category: 'family', categoryLabel: 'Family & People', isoko: 'Ọmọzae', phonetic: '/aw-maw-zah-eh/', english: 'Boy / Son / Man', context: 'Male child or man.' },
+            { id: 'f5', category: 'family', categoryLabel: 'Family & People', isoko: 'Ọmọtẹ', phonetic: '/aw-maw-teh/', english: 'Girl / Daughter / Woman', context: 'Female child or woman.' },
+            { id: 'f6', category: 'family', categoryLabel: 'Family & People', isoko: 'Oniọvo', phonetic: '/oh-nyaw-voh/', english: 'Sibling (Brother / Sister)', context: 'Sibling or close relative.' },
+            { id: 'f7', category: 'family', categoryLabel: 'Family & People', isoko: 'Ọkpako', phonetic: '/aw-kpah-koh/', english: 'Elder / Senior', context: 'An elder or older person respected in the community.' },
+
+            // Module 4: Common & Market Phrases (8)
+            { id: 'p1', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Efe', phonetic: '/eh-feh/', english: 'Wealth', context: 'Used when referring to wealth, riches, or abundance.' },
+            { id: 'p2', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Igho', phonetic: '/ee-ghoh/', english: 'Money', context: 'Used when referring to money or currency in trade.' },
+            { id: 'p3', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Udi', phonetic: '/oo-dee/', english: 'Drink / Wine', context: 'Beverage or traditional palm wine offered in hospitality.' },
+            { id: 'p4', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Emu', phonetic: '/eh-moo/', english: 'Food / Meal', context: 'Food or mealtime hospitality.' },
+            { id: 'p5', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Kọmẹ', phonetic: '/kaw-meh/', english: 'Give me', context: 'Used when politely asking someone to give you something.' },
+            { id: 'p6', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Mẹ gwọlọ dẹ oware', phonetic: '/meh gwoh-law deh oh-wah-reh/', english: 'I want to buy something', context: 'Essential everyday phrase for shopping at the market or store.' },
+            { id: 'p7', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Eeh', phonetic: '/eh-eh/', english: 'Yes', context: 'Affirmative response.' },
+            { id: 'p8', category: 'phrases', categoryLabel: 'Common & Market Phrases', isoko: 'Ijo', phonetic: '/ee-joh/', english: 'No', context: 'Negative response.' },
+
+            // Module 5: Isoko Names (15)
+            { id: 'nm1', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Efemẹna', phonetic: '/eh-feh-meh-nah/', english: 'This is my wealth', context: 'A cherished Isoko name celebrating a child or blessing as true wealth.' },
+            { id: 'nm2', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Oghale', phonetic: '/oh-ghah-leh/', english: 'Blessing', context: 'Popular Isoko name meaning blessing or divine favor.' },
+            { id: 'nm3', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Aruoriwo', phonetic: '/ah-rwoh-ree-woh/', english: 'Grace', context: 'Isoko name meaning grace and unmerited favor.' },
+            { id: 'nm4', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Ọghẹnẹ', phonetic: '/aw-gheh-neh/', english: 'God', context: 'The Supreme Creator in Isoko; root of many Isoko names.' },
+            { id: 'nm5', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Efezino', phonetic: '/eh-feh-zee-noh/', english: 'Wealth has come', context: 'Isoko name proclaiming that wealth and prosperity have arrived.' },
+            { id: 'nm6', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Oghọghọ', phonetic: '/oh-ghaw-ghaw/', english: 'Joy', context: 'Isoko name celebrating joy and gladness.' },
+            { id: 'nm7', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Udhedhẹ', phonetic: '/oo-dheh-dheh/', english: 'Peace', context: 'Isoko name meaning peace and tranquility.' },
+            { id: 'nm8', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Obaro', phonetic: '/oh-bah-roh/', english: 'Front / Forward', context: 'Isoko name symbolizing progress, leadership, and moving forward.' },
+            { id: 'nm9', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Ọghẹnẹmairo', phonetic: '/aw-gheh-neh-mah-ee-roh/', english: 'God is the greatest', context: 'Isoko name affirming the supremacy and greatness of God.' },
+            { id: 'nm10', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Iruo', phonetic: '/ee-rwoh/', english: 'Work', context: 'Isoko word and name element signifying purposeful work and diligence.' },
+            { id: 'nm11', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Ewomazino', phonetic: '/eh-woh-mah-zee-noh/', english: 'Goodness has come', context: 'Isoko name celebrating the arrival of goodness and good fortune.' },
+            { id: 'nm12', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Orezimena', phonetic: '/oh-reh-zee-meh-nah/', english: 'Precious / One after my heart / Sweetheart', context: 'Affectionate Isoko name and term of endearment for someone deeply cherished.' },
+            { id: 'nm13', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Evi', phonetic: '/eh-vee/', english: 'Increase', context: 'Isoko name meaning growth, multiplication, and increase.' },
+            { id: 'nm14', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Orevaọghẹnẹ', phonetic: '/oh-reh-vah-aw-gheh-neh/', english: "God's will", context: 'Isoko name expressing surrender and gratitude for the will of God.' },
+            { id: 'nm15', category: 'names', categoryLabel: 'Isoko Names', isoko: 'Ọmẹna', phonetic: '/aw-meh-nah/', english: 'This is Mine', context: 'Isoko name affirming a precious gift or child as one’s own.' }
+        ];
+
+        const MODULES_META = [
+            {
+                id: 'greetings',
+                title: 'Everyday Greetings & Etiquette',
+                desc: 'Digwọ, Mẹrigwẹ, Vrẹdo, Ẹvẹ whẹ rọ',
+                icon: 'hand-heart',
+                iconBg: 'bg-emerald-100 text-emerald-600',
+                titleColor: 'text-emerald-950',
+                barGradient: 'from-emerald-500 to-teal-500',
+                borderHover: 'hover:border-emerald-300'
+            },
+            {
+                id: 'numbers',
+                title: 'Numbers (1–10)',
+                desc: 'Ọvo, Ivẹ, Esa, Ene, Iso, Ire...',
+                icon: 'hash',
+                iconBg: 'bg-indigo-100 text-indigo-600',
+                titleColor: 'text-indigo-950',
+                barGradient: 'from-indigo-500 to-violet-500',
+                borderHover: 'hover:border-indigo-300'
+            },
+            {
+                id: 'family',
+                title: 'Family & People',
+                desc: 'Ọsẹ, Oni, Ọmọ, Oniọvo, Ọkpako',
+                icon: 'users',
+                iconBg: 'bg-orange-100 text-orange-600',
+                titleColor: 'text-orange-950',
+                barGradient: 'from-orange-500 to-pink-500',
+                borderHover: 'hover:border-orange-300'
+            },
+            {
+                id: 'phrases',
+                title: 'Common & Market Phrases',
+                desc: 'Efe, Igho, Kọmẹ, Mẹ gwọlọ dẹ oware',
+                icon: 'message-circle',
+                iconBg: 'bg-sky-100 text-sky-600',
+                titleColor: 'text-sky-950',
+                barGradient: 'from-sky-500 to-blue-600',
+                borderHover: 'hover:border-sky-300'
+            },
+            {
+                id: 'names',
+                title: 'Isoko Names',
+                desc: 'Efemẹna, Oghale, Aruoriwo, Udhedhẹ...',
+                icon: 'sparkles',
+                iconBg: 'bg-purple-100 text-purple-600',
+                titleColor: 'text-purple-950',
+                barGradient: 'from-purple-500 to-fuchsia-600',
+                borderHover: 'hover:border-purple-300'
+            }
+        ];
+
+        const CATEGORY_BADGE_STYLES = {
+            greetings: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            numbers: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            family: 'bg-orange-50 text-orange-700 border-orange-200',
+            phrases: 'bg-sky-50 text-sky-700 border-sky-200',
+            names: 'bg-purple-50 text-purple-700 border-purple-200'
+        };
+
+        const CATEGORY_WORD_COLOR = {
+            greetings: 'text-emerald-700',
+            numbers: 'text-indigo-700',
+            family: 'text-orange-600',
+            phrases: 'text-sky-700',
+            names: 'text-purple-700'
+        };
+
+        // ==================== 2. MOBILE MENU & SCROLL SPY ====================
+        let isMobileMenuOpen = false;
+
+        function toggleMobileMenu() {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            const panel = document.getElementById('mobile-menu-panel');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconHam = document.getElementById('mobile-icon-hamburger');
+            const iconClose = document.getElementById('mobile-icon-close');
+            const btnText = document.getElementById('mobile-menu-btn-text');
+
+            btn.setAttribute('aria-expanded', String(isMobileMenuOpen));
+
+            if (isMobileMenuOpen) {
+                panel.classList.remove('hidden');
+                iconHam.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                btnText.textContent = 'Close';
+            } else {
+                panel.classList.add('hidden');
+                iconHam.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                btnText.textContent = 'Menu';
+            }
+        }
+
+        function closeMobileMenu() {
+            if (!isMobileMenuOpen) return;
+            isMobileMenuOpen = false;
+            const panel = document.getElementById('mobile-menu-panel');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconHam = document.getElementById('mobile-icon-hamburger');
+            const iconClose = document.getElementById('mobile-icon-close');
+            const btnText = document.getElementById('mobile-menu-btn-text');
+
+            btn.setAttribute('aria-expanded', 'false');
+            panel.classList.add('hidden');
+            iconHam.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            btnText.textContent = 'Menu';
+        }
+
+        function updateActiveNavSection() {
+            const sectionIds = ['home', 'lessons', 'flashcards', 'quiz', 'dictionary'];
+            const scrollPosition = window.scrollY + 150;
+            let activeId = 'home';
+
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollPosition) {
+                    activeId = id;
+                }
+            }
+
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 40) {
+                activeId = 'dictionary';
+            }
+
+            document.querySelectorAll('.desktop-nav-link, .mobile-nav-link').forEach(link => {
+                if (link.getAttribute('data-nav') === activeId) {
+                    link.classList.add('nav-link-active');
+                } else {
+                    link.classList.remove('nav-link-active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNavSection, { passive: true });
+
+        // ==================== 3. USER STATE (localStorage) ====================
+        let userState = {
+            xp: 0,
+            streak: 1,
+            lastVisitDate: new Date().toDateString(),
+            masteredIds: [],
+            suggestions: [],
+            creatorPin: '2026'
+        };
+
+        let isStudioUnlocked = false;
+        let customAudioMap = {};
+        let activeAudioPlayer = null;
+        let activeMediaRecorder = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('ewure_isoko_state_v3');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    userState = { ...userState, ...parsed };
+                }
+                const today = new Date().toDateString();
+                if (userState.lastVisitDate !== today) {
+                    const yesterday = new Date(Date.now() - 86400000).toDateString();
+                    userState.streak = (userState.lastVisitDate === yesterday) ? (userState.streak + 1) : 1;
+                    userState.lastVisitDate = today;
+                    saveState();
+                }
+            } catch (e) {
+                console.warn('Could not load saved progress:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('ewure_isoko_state_v3', JSON.stringify(userState));
+            } catch (e) {
+                console.warn('Could not save progress:', e);
+            }
+        }
+
+        // ==================== 4. PIN-LOCKED CREATOR AUDIO STUDIO ====================
+        function handleStudioClick() {
+            if (isStudioUnlocked) {
+                document.getElementById('creator-studio-banner').scrollIntoView({ behavior: 'smooth' });
+                showToast('Creator Audio Studio is unlocked');
+            } else {
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            const modal = document.getElementById('pin-unlock-modal');
+            const input = document.getElementById('creator-pin-input');
+            const err = document.getElementById('pin-error-msg');
+            input.value = '';
+            err.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closePinModal() {
+            const modal = document.getElementById('pin-unlock-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyCreatorPin() {
+            const entered = document.getElementById('creator-pin-input').value.trim();
+            const expected = userState.creatorPin || '2026';
+            if (entered === expected) {
+                isStudioUnlocked = true;
+                closePinModal();
+                applyStudioUiState();
+                showToast('Creator Audio Studio Unlocked!');
+            } else {
+                const err = document.getElementById('pin-error-msg');
+                err.classList.remove('hidden');
+                document.getElementById('creator-pin-input').select();
+            }
+        }
+
+        function lockCreatorStudio() {
+            if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+                activeMediaRecorder.stop();
+            }
+            isStudioUnlocked = false;
+            applyStudioUiState();
+            showToast('Creator Studio Locked (Public Read-Only Mode)');
+        }
+
+        function openChangePinModal() {
+            document.getElementById('new-pin-input').value = '';
+            const modal = document.getElementById('change-pin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeChangePinModal() {
+            const modal = document.getElementById('change-pin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveNewCreatorPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (!/^\d{4,8}$/.test(val)) {
+                showToast('Please enter 4 to 8 digits');
+                return;
+            }
+            userState.creatorPin = val;
+            saveState();
+            closeChangePinModal();
+            showToast('Creator PIN updated!');
+        }
+
+        function applyStudioUiState() {
+            const banner = document.getElementById('creator-studio-banner');
+            const desktopBtn = document.getElementById('desktop-studio-btn');
+            const desktopLabel = document.getElementById('desktop-studio-label');
+            const mobileLabel = document.getElementById('mobile-studio-label');
+
+            if (isStudioUnlocked) {
+                banner.classList.remove('hidden');
+                if (desktopBtn) desktopBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all';
+                if (desktopLabel) desktopLabel.textContent = 'Studio Open';
+                if (mobileLabel) mobileLabel.textContent = 'Creator Studio Active (Unlocked)';
+            } else {
+                banner.classList.add('hidden');
+                if (desktopBtn) desktopBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-bold transition-all';
+                if (desktopLabel) desktopLabel.textContent = 'Studio';
+                if (mobileLabel) mobileLabel.textContent = 'Creator Audio Studio (PIN Lock)';
+            }
+
+            updateStudioClipCount();
+            renderFlashcard();
+            if (isDictionaryExpanded) renderDictionary();
+            refreshIcons();
+        }
+
+        function updateStudioClipCount() {
+            const count = Object.keys(customAudioMap).length;
+            const badge = document.getElementById('studio-clip-count');
+            if (badge) {
+                badge.textContent = `${count} custom ${count === 1 ? 'clip' : 'clips'} attached`;
+            }
+        }
+
+        function slugifyIsokoFilename(word) {
+            return word.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'clip';
+        }
+
+        function handleAudioFileUpload(event, wordId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (customAudioMap[wordId] && customAudioMap[wordId].url) {
+                URL.revokeObjectURL(customAudioMap[wordId].url);
+            }
+
+            customAudioMap[wordId] = {
+                url: URL.createObjectURL(file),
+                fileName: file.name,
+                source: 'upload'
+            };
+
+            updateStudioClipCount();
+            renderFlashcard();
+            if (isDictionaryExpanded) renderDictionary();
+
+            const entry = ISOKO_DATA.find(w => w.id === wordId);
+            showToast(`Attached "${file.name}" to ${entry ? entry.isoko : wordId}`);
+            event.target.value = '';
+        }
+
+        async function toggleMicRecording(wordId, btnId) {
+            if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+                activeMediaRecorder.stop();
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Microphone recording not supported in this browser');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const chunks = [];
+                const recorder = new MediaRecorder(stream);
+                activeMediaRecorder = recorder;
+
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.remove('bg-rose-50', 'text-rose-700');
+                    btn.classList.add('bg-rose-600', 'text-white', 'animate-pulse');
+                    btn.innerHTML = `<span>⏹ Stop Rec</span>`;
+                }
+
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    stream.getTracks().forEach(track => track.stop());
+                    const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+                    if (customAudioMap[wordId] && customAudioMap[wordId].url) {
+                        URL.revokeObjectURL(customAudioMap[wordId].url);
+                    }
+                    const entry = ISOKO_DATA.find(w => w.id === wordId);
+                    const fileName = `${slugifyIsokoFilename(entry ? entry.isoko : wordId)}.webm`;
+                    customAudioMap[wordId] = {
+                        url: URL.createObjectURL(blob),
+                        fileName,
+                        source: 'mic'
+                    };
+
+                    activeMediaRecorder = null;
+                    updateStudioClipCount();
+                    renderFlashcard();
+                    if (isDictionaryExpanded) renderDictionary();
+                    showToast(`Recorded voice clip for ${entry ? entry.isoko : wordId}!`);
+                };
+
+                recorder.start();
+                showToast('Recording... Tap "Stop Rec" when finished');
+            } catch (err) {
+                showToast('Microphone access denied or unavailable');
+            }
+        }
+
+        function removeCustomAudio(wordId) {
+            if (customAudioMap[wordId]) {
+                URL.revokeObjectURL(customAudioMap[wordId].url);
+                delete customAudioMap[wordId];
+                updateStudioClipCount();
+                renderFlashcard();
+                if (isDictionaryExpanded) renderDictionary();
+                showToast('Custom audio removed');
+            }
+        }
+
+        function exportAudioManifest() {
+            const manifest = ISOKO_DATA.map(item => ({
+                id: item.id,
+                category: item.category,
+                isoko: item.isoko,
+                phonetic: item.phonetic,
+                english: item.english,
+                recommendedAudioPath: `audio/${slugifyIsokoFilename(item.isoko)}.mp3`,
+                hasSessionAudioAttached: Boolean(customAudioMap[item.id]),
+                attachedFileName: customAudioMap[item.id] ? customAudioMap[item.id].fileName : null
+            }));
+
+            const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ewure-isoko-audio-manifest.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Exported ewure-isoko-audio-manifest.json');
+        }
+
+        // ==================== 5. AUDIO PRONUNCIATION ENGINE ====================
+        function speakWord(isokoText, phoneticHint, btnId, wordId = null) {
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.classList.add('playing');
+                const speaker = btn.querySelector('.icon-speaker');
+                const wave = btn.querySelector('.soundwave');
+                if (speaker && wave) {
+                    speaker.classList.add('hidden');
+                    wave.classList.remove('hidden');
+                    wave.classList.add('flex');
+                }
+            }
+
+            const resetVisuals = () => {
+                if (btn) {
+                    btn.classList.remove('playing');
+                    const speaker = btn.querySelector('.icon-speaker');
+                    const wave = btn.querySelector('.soundwave');
+                    if (speaker && wave) {
+                        speaker.classList.remove('hidden');
+                        wave.classList.add('hidden');
+                        wave.classList.remove('flex');
+                    }
+                }
+            };
+
+            const resolvedEntry = wordId
+                ? ISOKO_DATA.find(w => w.id === wordId)
+                : ISOKO_DATA.find(w => w.isoko === isokoText);
+
+            if (resolvedEntry && customAudioMap[resolvedEntry.id]) {
+                if (activeAudioPlayer) {
+                    activeAudioPlayer.pause();
+                    activeAudioPlayer.currentTime = 0;
+                }
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+                activeAudioPlayer = new Audio(customAudioMap[resolvedEntry.id].url);
+                activeAudioPlayer.onended = resetVisuals;
+                activeAudioPlayer.onerror = resetVisuals;
+                activeAudioPlayer.play().catch(resetVisuals);
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const cleanSpeech = phoneticHint ? phoneticHint.replace(/\//g, '').replace(/-/g, ' ') : isokoText;
+                const utterance = new SpeechSynthesisUtterance(cleanSpeech);
+                utterance.rate = 0.82;
+                utterance.pitch = 1.0;
+                utterance.onend = resetVisuals;
+                utterance.onerror = resetVisuals;
+                window.speechSynthesis.speak(utterance);
+                setTimeout(resetVisuals, 1800);
+            } else {
+                setTimeout(resetVisuals, 1400);
+            }
+        }
+
+        // ==================== 6. DASHBOARD & LESSON MODULES ====================
+        let currentWotd = ISOKO_DATA[0];
+
+        function initWordOfTheDay() {
+            const dayIndex = Math.floor(Date.now() / 86400000) % ISOKO_DATA.length;
+            currentWotd = ISOKO_DATA[dayIndex];
+            document.getElementById('wotd-isoko').textContent = currentWotd.isoko;
+            document.getElementById('wotd-phonetic').textContent = currentWotd.phonetic;
+            document.getElementById('wotd-english').textContent = currentWotd.english;
+            document.getElementById('wotd-note').textContent = currentWotd.context;
+        }
+
+        function updateDashboardStats() {
+            document.getElementById('header-xp').textContent = `${userState.xp} XP`;
+            document.getElementById('header-streak').textContent = userState.streak;
+
+            const total = ISOKO_DATA.length;
+            const masteredCount = userState.masteredIds.length;
+            const pct = Math.round((masteredCount / total) * 100);
+
+            document.getElementById('mastery-counter-text').textContent = `${masteredCount} / ${total} Mastered`;
+            document.getElementById('mastery-progress-bar').style.width = `${pct}%`;
+
+            renderModulesGrid();
+        }
+
+        function renderModulesGrid() {
+            const grid = document.getElementById('modules-grid');
+            grid.innerHTML = MODULES_META.map((mod, idx) => {
+                const modWords = ISOKO_DATA.filter(w => w.category === mod.id);
+                const masteredInMod = modWords.filter(w => userState.masteredIds.includes(w.id)).length;
+                const progressPct = Math.round((masteredInMod / modWords.length) * 100);
+
+                return `
+                    <div onclick="jumpToFlashcardCategory('${mod.id}')" class="elevated-card ${mod.borderHover} rounded-2xl p-4 sm:p-5 cursor-pointer transition-all active:scale-[0.98] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl ${mod.iconBg} flex items-center justify-center">
+                                    <i data-lucide="${mod.icon}" class="w-5 h-5"></i>
+                                </span>
+                                <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">
+                                    ${masteredInMod}/${modWords.length} Mastered
+                                </span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-base ${mod.titleColor}">${idx + 1}. ${mod.title}</h3>
+                            <p class="text-xs text-slate-500 mt-1 font-medium">${mod.desc}</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r ${mod.barGradient} rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        function jumpToFlashcardCategory(categoryId) {
+            document.getElementById('practice-category-select').value = categoryId;
+            changePracticeCategory(categoryId);
+            document.getElementById('flashcards').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== 7. FLASHCARDS LOGIC ====================
+        let filteredCards = [...ISOKO_DATA];
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+        let currentFlashcard = filteredCards[0];
+
+        function changePracticeCategory(cat) {
+            filteredCards = (cat === 'all') ? [...ISOKO_DATA] : ISOKO_DATA.filter(item => item.category === cat);
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (filteredCards.length === 0) return;
+            currentFlashcard = filteredCards[currentCardIndex];
+
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.toggle('rotate-y-180', isCardFlipped);
+
+            document.getElementById('flashcard-counter').textContent = `Card ${currentCardIndex + 1} of ${filteredCards.length}`;
+            const catTag = document.getElementById('fc-category-tag');
+            catTag.textContent = currentFlashcard.categoryLabel;
+            catTag.className = `text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${CATEGORY_BADGE_STYLES[currentFlashcard.category] || 'bg-indigo-50 text-indigo-700 border-indigo-200'}`;
+
+            document.getElementById('fc-isoko').textContent = currentFlashcard.isoko;
+            document.getElementById('fc-phonetic').textContent = currentFlashcard.phonetic;
+            document.getElementById('fc-english').textContent = currentFlashcard.english;
+            document.getElementById('fc-context').textContent = currentFlashcard.context;
+
+            const hasCustomAudio = Boolean(customAudioMap[currentFlashcard.id]);
+            const audioLabel = document.getElementById('fc-audio-label');
+            if (audioLabel) {
+                audioLabel.textContent = hasCustomAudio ? 'Play Native Audio ★' : 'Listen Pronunciation';
+            }
+
+            const creatorControls = document.getElementById('fc-creator-controls');
+            const removeBtn = document.getElementById('fc-remove-audio-btn');
+            if (creatorControls) {
+                creatorControls.classList.toggle('hidden', !isStudioUnlocked);
+                if (removeBtn) removeBtn.classList.toggle('hidden', !hasCustomAudio);
+            }
+
+            const isMastered = userState.masteredIds.includes(currentFlashcard.id);
+            const statusBadge = document.getElementById('flashcard-status-badge');
+            const masteredBtn = document.getElementById('toggle-mastered-btn');
+            const masteredLabel = document.getElementById('mastered-btn-label');
+
+            if (isMastered) {
+                statusBadge.textContent = 'Mastered ✓';
+                statusBadge.className = 'text-emerald-600 font-extrabold';
+                masteredBtn.className = 'py-3.5 px-3 rounded-2xl bg-emerald-50 border border-emerald-400 text-emerald-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all';
+                masteredLabel.textContent = 'Mastered ✓';
+            } else {
+                statusBadge.textContent = 'Learning';
+                statusBadge.className = 'text-indigo-600 font-bold';
+                masteredBtn.className = 'py-3.5 px-3 rounded-2xl bg-white border border-emerald-300 text-emerald-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all';
+                masteredLabel.textContent = 'Mark Mastered';
+            }
+            refreshIcons();
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isCardFlipped);
+        }
+
+        function nextCard() {
+            if (filteredCards.length === 0) return;
+            currentCardIndex = (currentCardIndex + 1) % filteredCards.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            if (filteredCards.length === 0) return;
+            currentCardIndex = (currentCardIndex - 1 + filteredCards.length) % filteredCards.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function speakCurrentFlashcard() {
+            speakWord(currentFlashcard.isoko, currentFlashcard.phonetic, 'fc-audio-btn', currentFlashcard.id);
+        }
+
+        function toggleMasteredCurrent() {
+            const id = currentFlashcard.id;
+            const idx = userState.masteredIds.indexOf(id);
+            if (idx === -1) {
+                userState.masteredIds.push(id);
+                userState.xp += 10;
+                showToast(`Mastered "${currentFlashcard.isoko}"! (+10 XP)`);
+            } else {
+                userState.masteredIds.splice(idx, 1);
+                showToast(`Unmarked "${currentFlashcard.isoko}"`);
+            }
+            saveState();
+            updateDashboardStats();
+            renderFlashcard();
+        }
+
+        // ==================== 8. QUICK QUIZ LOGIC ====================
+        let quizQuestions = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz(cat) {
+            const pool = (cat === 'all') ? [...ISOKO_DATA] : ISOKO_DATA.filter(item => item.category === cat);
+            quizQuestions = shuffleArray(pool).slice(0, Math.min(5, pool.length));
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[quizIndex];
+            if (!q) return;
+
+            quizAnswered = false;
+            document.getElementById('quiz-progress-text').textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-score-text').textContent = `Score: ${quizScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${Math.round(((quizIndex + 1) / quizQuestions.length) * 100)}%`;
+
+            document.getElementById('quiz-question-word').textContent = q.isoko;
+            document.getElementById('quiz-question-phonetic').textContent = q.phonetic;
+
+            const distractors = shuffleArray(ISOKO_DATA.filter(item => item.id !== q.id)).slice(0, 3);
+            const options = shuffleArray([q, ...distractors]);
+
+            const optionsList = document.getElementById('quiz-options-list');
+            optionsList.innerHTML = options.map((opt, idx) => `
+                <button type="button" onclick="selectQuizOption('${opt.id}', this)" class="quiz-option-btn w-full text-left p-4 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/70 border border-slate-200 hover:border-indigo-300 text-slate-800 font-semibold text-xs sm:text-sm flex items-center justify-between gap-3 transition-all">
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-xl bg-white border border-slate-200 text-slate-600 font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span>${opt.english}</span>
+                    </span>
+                    <span class="quiz-opt-badge text-xs font-extrabold hidden"></span>
+                </button>
+            `).join('');
+
+            document.getElementById('quiz-feedback-area').classList.add('hidden');
+            refreshIcons();
+        }
+
+        function selectQuizOption(selectedId, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const currentQ = quizQuestions[quizIndex];
+            const isCorrect = selectedId === currentQ.id;
+            const feedbackArea = document.getElementById('quiz-feedback-area');
+            const feedbackMsg = document.getElementById('quiz-feedback-msg');
+
+            document.querySelectorAll('.quiz-option-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50/70', 'hover:border-indigo-300');
+            });
+
+            if (isCorrect) {
+                quizScore++;
+                userState.xp += 15;
+                saveState();
+                updateDashboardStats();
+
+                btnEl.classList.remove('bg-slate-50/90', 'border-slate-200');
+                btnEl.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                const badge = btnEl.querySelector('.quiz-opt-badge');
+                badge.textContent = '✓ Correct';
+                badge.classList.remove('hidden');
+                badge.classList.add('text-emerald-700');
+
+                feedbackMsg.textContent = 'Uwoma! Correct (+15 XP)';
+                feedbackMsg.className = 'text-xs sm:text-sm font-extrabold text-emerald-700';
+            } else {
+                btnEl.classList.remove('bg-slate-50/90', 'border-slate-200');
+                btnEl.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                const badge = btnEl.querySelector('.quiz-opt-badge');
+                badge.textContent = '✕';
+                badge.classList.remove('hidden');
+                badge.classList.add('text-rose-700');
+
+                feedbackMsg.textContent = `Answer: ${currentQ.english}`;
+                feedbackMsg.className = 'text-xs sm:text-sm font-bold text-rose-700';
+            }
+
+            document.getElementById('quiz-score-text').textContent = `Score: ${quizScore}`;
+            feedbackArea.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizIndex++;
+            if (quizIndex < quizQuestions.length) {
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quiz-active-box').classList.add('hidden');
+                document.getElementById('quiz-result-box').classList.remove('hidden');
+                document.getElementById('quiz-final-title').textContent = `You scored ${quizScore} / ${quizQuestions.length}!`;
+                document.getElementById('quiz-final-sub').textContent = `You earned +${quizScore * 15} XP toward your Isoko fluency.`;
+                refreshIcons();
+            }
+        }
+
+        // ==================== 9. COLLAPSIBLE CULTURAL DICTIONARY ====================
+        let isDictionaryExpanded = false;
+        let currentDictFilter = 'all';
+
+        function toggleDictionary() {
+            if (isDictionaryExpanded) {
+                collapseDictionary();
+            } else {
+                expandDictionary();
+            }
+        }
+
+        function expandDictionary() {
+            isDictionaryExpanded = true;
+            const panel = document.getElementById('dictionary-collapsible-panel');
+            const btn = document.getElementById('toggle-dictionary-btn');
+            const label = document.getElementById('toggle-dictionary-label');
+            const chevron = document.getElementById('toggle-dictionary-chevron');
+
+            panel.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            label.textContent = 'Hide Full Dictionary';
+            if (chevron) chevron.classList.add('rotate-180');
+            renderDictionary();
+        }
+
+        function collapseDictionary() {
+            isDictionaryExpanded = false;
+            const panel = document.getElementById('dictionary-collapsible-panel');
+            const btn = document.getElementById('toggle-dictionary-btn');
+            const label = document.getElementById('toggle-dictionary-label');
+            const chevron = document.getElementById('toggle-dictionary-chevron');
+
+            panel.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            label.textContent = 'Open Full Dictionary (All Categories)';
+            if (chevron) chevron.classList.remove('rotate-180');
+        }
+
+        function handleDictionarySearch() {
+            const query = document.getElementById('dictionary-search').value.trim();
+            if (query.length > 0 && !isDictionaryExpanded) {
+                expandDictionary();
+            } else if (isDictionaryExpanded) {
+                renderDictionary();
+            }
+        }
+
+        function setDictFilter(cat) {
+            currentDictFilter = cat;
+            document.querySelectorAll('.dict-filter-pill').forEach(pill => {
+                const isSelected = pill.getAttribute('data-dict-cat') === cat;
+                if (isSelected) {
+                    pill.className = 'dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition-all';
+                } else {
+                    pill.className = 'dict-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 transition-all';
+                }
+            });
+            renderDictionary();
+        }
+
+        function renderDictionary() {
+            const query = document.getElementById('dictionary-search').value.trim().toLowerCase();
+            const results = ISOKO_DATA.filter(item => {
+                const matchesCat = (currentDictFilter === 'all') || (item.category === currentDictFilter);
+                const matchesQuery = !query ||
+                    item.isoko.toLowerCase().includes(query) ||
+                    item.english.toLowerCase().includes(query) ||
+                    item.phonetic.toLowerCase().includes(query) ||
+                    item.context.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            document.getElementById('dict-count').textContent = `${results.length} ${results.length === 1 ? 'entry' : 'entries'}`;
+
+            const listEl = document.getElementById('dictionary-list');
+            if (results.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full elevated-card rounded-2xl p-6 text-center text-sm text-slate-500">
+                        No matching Isoko or English entries found. Try another search term.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = results.map(item => {
+                const badgeStyle = CATEGORY_BADGE_STYLES[item.category] || 'bg-slate-100 text-slate-700 border-slate-200';
+                const wordColor = CATEGORY_WORD_COLOR[item.category] || 'text-indigo-700';
+                const hasCustom = Boolean(customAudioMap[item.id]);
+
+                const creatorControls = isStudioUnlocked ? `
+                    <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center gap-2 flex-wrap">
+                        <button id="dict-mic-${item.id}" type="button" onclick="toggleMicRecording('${item.id}', 'dict-mic-${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold inline-flex items-center gap-1">
+                            <span>🎙 Record</span>
+                        </button>
+                        <label class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer">
+                            <span>⬆ Upload</span>
+                            <input type="file" accept="audio/*" class="hidden" onchange="handleAudioFileUpload(event, '${item.id}')">
+                        </label>
+                        ${hasCustom ? `
+                            <button type="button" onclick="removeCustomAudio('${item.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold">
+                                Clear
+                            </button>
+                        ` : ''}
+                    </div>
+                ` : '';
+
+                return `
+                <div class="elevated-card rounded-2xl p-4 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="font-display font-extrabold text-base ${wordColor}">${item.isoko}</h4>
+                                <span class="text-xs text-slate-500 font-semibold">${item.phonetic}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeStyle}">${item.categoryLabel}</span>
+                                ${hasCustom ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">★ Native Audio</span>` : ''}
+                            </div>
+                            <p class="text-sm text-slate-900 font-semibold mt-1">${item.english}</p>
+                            <p class="text-xs text-slate-500 mt-0.5">${item.context}</p>
+                        </div>
+                        <button id="dict-audio-${item.id}" type="button" onclick="speakWord('${item.isoko.replace(/'/g, "\\'")}', '${item.phonetic}', 'dict-audio-${item.id}', '${item.id}')" aria-label="Listen to ${item.isoko}" class="shrink-0 w-10 h-10 rounded-xl ${hasCustom ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-600'} border flex items-center justify-center active:scale-95">
+                            <i data-lucide="volume-2" class="w-4 h-4 icon-speaker"></i>
+                            <div class="soundwave hidden items-end gap-0.5 h-3.5">
+                                <span class="w-0.5 ${hasCustom ? 'bg-white' : 'bg-indigo-600'} rounded-full bar-1"></span>
+                                <span class="w-0.5 ${hasCustom ? 'bg-white' : 'bg-indigo-600'} rounded-full bar-2"></span>
+                                <span class="w-0.5 ${hasCustom ? 'bg-white' : 'bg-indigo-600'} rounded-full bar-3"></span>
+                            </div>
+                        </button>
+                    </div>
+                    ${creatorControls}
+                </div>
+            `}).join('');
+            refreshIcons();
+        }
+
+        // ==================== 10. DIALECT MODAL, TOAST & INIT ====================
+        function openSuggestModal(word) {
+            document.getElementById('modal-word-target').textContent = word;
+            document.getElementById('suggest-input').value = '';
+            const modal = document.getElementById('suggest-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSuggestModal() {
+            const modal = document.getElementById('suggest-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitSuggestion() {
+            const text = document.getElementById('suggest-input').value.trim();
+            if (!text) {
+                showToast('Please enter a dialect note first');
+                return;
+            }
+            userState.suggestions.push({
+                word: document.getElementById('modal-word-target').textContent,
+                note: text,
+                date: new Date().toISOString()
+            });
+            userState.xp += 20;
+            saveState();
+            updateDashboardStats();
+            closeSuggestModal();
+            showToast('Wẹkobiruo! Dialect note saved (+20 XP)');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('opacity-0', '-translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-2');
+            }, 2500);
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initWordOfTheDay();
+            updateDashboardStats();
+            renderFlashcard();
+            startQuiz('all');
+            renderDictionary();
+            updateActiveNavSection();
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
